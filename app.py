@@ -41,4 +41,6 @@ from web_jurnal import Penangan
 
 
 class handler(Penangan):
-    pass
+    def _cari(self, p):
+        p.update(maks="30", jurnal_maks="15", cadangan="0")
+        super()._cari(p)
