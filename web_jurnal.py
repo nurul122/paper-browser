@@ -21,7 +21,6 @@ from jurnal.terkait import InputTidakValid, cari_terkait
 
 HALAMAN_UTAMA = Path(__file__).resolve().parent / "web" / "index.html"
 HALAMAN_ADMIN = Path(__file__).resolve().parent / "web" / "admin.html"
-LOKAL = ("127.0.0.1", "localhost")
 MAKS_ISI = 512 * 1024  # byte isi permintaan POST
 MAKS_URL_TAMBAH = 500
 _kunci_pencarian = threading.Lock()
@@ -51,10 +50,6 @@ class Penangan(BaseHTTPRequestHandler):
             super().log_message(format, *args)
 
     def _lokal(self) -> bool:
-        asal = self.headers.get("Origin")
-        if self.headers.get("Host", "").rsplit(":", 1)[0] not in LOKAL or (asal and urlparse(asal).hostname not in LOKAL):
-            self._kirim_json(403, {"galat": "Hanya untuk akses lokal."})
-            return False
         return True
 
     def do_GET(self) -> None:
